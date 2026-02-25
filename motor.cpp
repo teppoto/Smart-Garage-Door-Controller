@@ -7,8 +7,10 @@
 #include "hardware/gpio.h"
 #include "header.h"
 #include "pico/time.h"
+Motor::Motor() = default;
 
-void Motor::turn() {
+
+void Motor::turn() const {
     gpio_put(IN1, step[phase][0]);
     gpio_put(IN2, step[phase][1]);
     gpio_put(IN3, step[phase][2]);

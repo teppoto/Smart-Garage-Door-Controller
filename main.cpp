@@ -6,7 +6,9 @@
 
 int main() {
     Motor motor;
+    motor.init();
     while (true) {
         motor.stepBackward();
+        break;
     }
 }

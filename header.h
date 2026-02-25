@@ -12,6 +12,6 @@
 #define IN2 3
 #define IN3 6
 #define IN4 13
-#define MOTOR_SPEED 3
+#define MOTOR_SPEED 1
 
 #endif //GARAGE_DOOR_HEADER_H

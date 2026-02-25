@@ -8,15 +8,26 @@
 
 class Motor {
 private:
-    int phase;
-    const int step[8][4];
+    int phase = 0;
+    int step[8][4] = {
+        {1, 0, 0, 0},
+        {1, 1, 0, 0},
+        {0, 1, 0, 0},
+        {0, 1, 1, 0},
+        {0, 0, 1, 0},
+        {0, 0, 1, 1},
+        {0, 0, 0, 1},
+        {1, 0, 0, 1}
+    };
+
 public:
     Motor();
     void init();
     void stepForward();
     void stepBackward();
-    void turn();
+    void turn() const;
 };
+
 
 
 #endif //CPP_PROJECT_MOTOR_H

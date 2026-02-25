@@ -1,0 +1,40 @@
+//
+// Created by olive on 2/23/2026.
+//
+
+#include "motor.h"
+
+#include "hardware/gpio.h"
+#include "header.h"
+#include "pico/time.h"
+
+void Motor::turn() {
+    gpio_put(IN1, step[phase][0]);
+    gpio_put(IN2, step[phase][1]);
+    gpio_put(IN3, step[phase][2]);
+    gpio_put(IN4, step[phase][3]);
+    sleep_ms(MOTOR_SPEED);
+}
+void Motor::init() {
+    gpio_init(IN1);
+    gpio_init(IN2);
+    gpio_init(IN3);
+    gpio_init(IN4);
+
+    gpio_set_dir(IN1, GPIO_OUT);
+    gpio_set_dir(IN2, GPIO_OUT);
+    gpio_set_dir(IN3, GPIO_OUT);
+    gpio_set_dir(IN4, GPIO_OUT);
+}
+
+void Motor::stepBackward() {
+    if (phase == 0) phase = 7;
+    else phase--;
+    turn();
+}
+
+void Motor::stepForward() {
+    if (phase == 7) phase = 0;
+    else phase++;
+    turn();
+}

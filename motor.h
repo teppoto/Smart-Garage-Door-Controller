@@ -23,8 +23,8 @@ private:
 public:
     Motor();
     void init();
-    void stepForward();
-    void stepBackward();
+    void stepOpen();
+    void stepClose();
     void stop();
     void turn() const;
 };

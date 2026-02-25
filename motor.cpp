@@ -3,12 +3,10 @@
 //
 
 #include "motor.h"
-
-#include "hardware/gpio.h"
 #include "header.h"
+#include "hardware/gpio.h"
 #include "pico/time.h"
 Motor::Motor() = default;
-
 
 void Motor::turn() const {
     gpio_put(IN1, step[phase][0]);
@@ -29,17 +27,19 @@ void Motor::init() {
     gpio_set_dir(IN4, GPIO_OUT);
 }
 
-void Motor::stepBackward() {
+void Motor::stepClose() {
     if (phase == 0) phase = 7;
     else phase--;
     turn();
 }
 
-void Motor::stepForward() {
+void Motor::stepOpen() {
     if (phase == 7) phase = 0;
     else phase++;
     turn();
 }
+
+// funcs to work like motor.open(); so no need to loop in main TODO
 
 void Motor::stop() {
     gpio_put(IN1, false);
@@ -47,3 +47,5 @@ void Motor::stop() {
     gpio_put(IN3, false);
     gpio_put(IN4, false);
 }
+
+

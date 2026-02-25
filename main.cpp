@@ -8,7 +8,8 @@ int main() {
     Motor motor;
     motor.init();
     while (true) {
-        motor.stepForward();
+        motor.stepOpen(); // when the motor itself is at the top and encoder down
+        motor.stepClose();
         motor.stop();
     }
 }

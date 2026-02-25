@@ -8,11 +8,15 @@
 #ifndef GARAGE_DOOR_HEADER_H
 #define GARAGE_DOOR_HEADER_H
 
+// MOTOR
 #define IN1 2
 #define IN2 3
 #define IN3 6
 #define IN4 13
 #define MOTOR_SPEED 1
+
+// LIMITSWITCH
+
 
 #endif //GARAGE_DOOR_HEADER_H
 

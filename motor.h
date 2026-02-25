@@ -25,6 +25,7 @@ public:
     void init();
     void stepForward();
     void stepBackward();
+    void stop();
     void turn() const;
 };
 

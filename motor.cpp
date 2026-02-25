@@ -40,3 +40,10 @@ void Motor::stepForward() {
     else phase++;
     turn();
 }
+
+void Motor::stop() {
+    gpio_put(IN1, false);
+    gpio_put(IN2, false);
+    gpio_put(IN3, false);
+    gpio_put(IN4, false);
+}

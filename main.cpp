@@ -8,7 +8,7 @@ int main() {
     Motor motor;
     motor.init();
     while (true) {
-        motor.stepBackward();
-        break;
+        motor.stepForward();
+        motor.stop();
     }
 }

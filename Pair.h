@@ -11,7 +11,7 @@ class Pair
 {
 public:
     Pair(int first_sw_pin, int second_sw_pin);
-    void logic();
+    bool check();
 
 private:
     GPIOPin sw0;

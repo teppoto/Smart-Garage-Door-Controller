@@ -9,4 +9,9 @@ sw(sw_pin, true, true, true)
 {
 }
 
-//some sort of toggle
+//checks if the switch/button is pressed/toggles it
+void Button::toggle_check()
+{
+    bool sw_state = sw.read();
+
+}

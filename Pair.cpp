@@ -11,14 +11,15 @@ sw2(second_sw_pin, true, true, true)
 {
 }
 
-void Pair::logic()
+//checks if two switches/buttons are pressed at the same time, return true if they are and false if not
+bool Pair::check()
 {
     if (sw0.read() && sw2.read())
     {
-        //move to calibration
+        return true;
     }
     else
     {
-        // do nothing
+        return false;
     }
 }

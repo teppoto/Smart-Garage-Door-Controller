@@ -29,6 +29,14 @@ add_executable(${PROJECT_NAME}
         motor.cpp
         main.cpp
         header.h
+        GPIOPin.h
+        GPIOPin.cpp
+        Button.cpp
+        Button.h
+        Led.cpp
+        Led.h
+        Pair.cpp
+        Pair.h
 )
 
 # Create map/bin/hex/uf2 files

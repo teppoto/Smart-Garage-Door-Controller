@@ -37,6 +37,8 @@ add_executable(${PROJECT_NAME}
         Led.h
         Pair.cpp
         Pair.h
+        functions.cpp
+        functions.h
 )
 
 # Create map/bin/hex/uf2 files

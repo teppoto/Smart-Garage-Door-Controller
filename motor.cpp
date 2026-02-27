@@ -1,11 +1,6 @@
-//
-// Created by olive on 2/23/2026.
-//
-
 #include "motor.h"
 #include "header.h"
-#include "hardware/gpio.h"
-#include "pico/time.h"
+
 Motor::Motor() = default;
 
 void Motor::turn() const {

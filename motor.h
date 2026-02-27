@@ -1,7 +1,3 @@
-//
-// Created by olive on 2/23/2026.
-//
-
 #ifndef CPP_PROJECT_MOTOR_H
 #define CPP_PROJECT_MOTOR_H
 

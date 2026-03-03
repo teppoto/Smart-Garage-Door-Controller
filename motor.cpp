@@ -1,8 +1,11 @@
 #include "motor.h"
+#include <iostream>
+#include "encoder.h"
 #include "header.h"
 
-Motor::Motor() = default;
+Motor motor;
 
+Motor::Motor() = default;
 void Motor::turn() const {
     gpio_put(IN1, step[phase][0]);
     gpio_put(IN2, step[phase][1]);
@@ -34,7 +37,27 @@ void Motor::stepOpen() {
     turn();
 }
 
-// funcs to work like motor.open(); so no need to loop in main TODO
+void Motor::closeTo(int encoderSteps) {
+    encoder.getCount();
+    int traveled = 0;
+    while (traveled < encoderSteps) {
+        stepClose();
+        traveled += encoder.getCount();
+    }
+    stop();
+}
+
+void Motor::openTo(int encoderSteps) {
+    encoder.getCount();
+    int traveled = 0;
+    while (traveled < encoderSteps) {
+        stepOpen();
+        traveled += encoder.getCount();
+    }
+    stop();
+}
+
+
 
 void Motor::stop() {
     gpio_put(IN1, false);
@@ -42,5 +65,39 @@ void Motor::stop() {
     gpio_put(IN3, false);
     gpio_put(IN4, false);
 }
+
+int Motor::open() {
+    // open until limit switch
+    int steps = 0;
+    while (gpio_get(UPPER_LIMIT_SW) != 0) {
+        stepOpen();
+    }
+    steps += encoder.getCount();
+    stop();
+    return steps;
+}
+
+int Motor::close() {
+    int steps = 0;
+    while (gpio_get(LOWER_LIMIT_SW) != 0) {
+        stepClose();
+    }
+    steps += encoder.getCount();
+    stop();
+    return steps;
+
+}
+
+int Motor::calib() {
+    int steps = 0;
+    open();
+    steps = close();
+    return steps;
+}
+
+
+
+
+
 
 

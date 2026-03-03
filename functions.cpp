@@ -1,24 +1,15 @@
 #include "header.h"
 #include "functions.h"
-    void init() {
+#include "encoder.h"
+#include "motor.h"
+// maybe remove functions.cpp?
+void init_hw() {
+    encoder.init();
+    motor.init();
 
-    // ROTARY INIT
-    gpio_init(CLK);
-    gpio_init(SB);
-    gpio_set_dir(CLK, GPIO_IN);
-    gpio_set_dir(SB, GPIO_IN);
-}
-
-void encoderHandler(uint gpio, uint32_t event) {
-    uint data = gpio_get(SB);
-    queue_try_add(&events, &data);
-}
-
-int removeEvent() {
-        int value_queue = 1;
-        int rotary_count = 0;
-        while (queue_try_remove(&events, &value_queue)) {
-            rotary_count++;
-    }
-        return rotary_count;
+    //LIMIT SWITCH
+    gpio_init(UPPER_LIMIT_SW);
+    gpio_pull_up(UPPER_LIMIT_SW);
+    gpio_init(LOWER_LIMIT_SW);
+    gpio_pull_up(LOWER_LIMIT_SW);
 }

@@ -25,9 +25,6 @@ add_compile_options(-Wall
 add_executable(${PROJECT_NAME}
         main.cpp
         motor.cpp
-        motor.cpp
-        motor.cpp
-        main.cpp
         header.h
         GPIOPin.h
         GPIOPin.cpp
@@ -39,6 +36,8 @@ add_executable(${PROJECT_NAME}
         Pair.h
         functions.cpp
         functions.h
+        encoder.cpp
+        encoder.h
 )
 
 # Create map/bin/hex/uf2 files

@@ -1,0 +1,30 @@
+#include "encoder.h"
+#include "header.h"
+
+Encoder encoder;
+
+int Encoder::getCount() {
+    int value_queue;int rotary_count = 0;
+    while (queue_try_remove(&events, &value_queue)) {
+        rotary_count++;
+    }
+    return rotary_count;
+}
+
+void Encoder::irqHandler() {
+    uint data = gpio_get(SB);
+    queue_try_add(&events, &data);
+}
+
+void Encoder::init() {
+    // ROTARY INIT
+    gpio_init(CLK);
+    gpio_init(SB);
+    gpio_set_dir(CLK, GPIO_IN);
+    gpio_set_dir(SB, GPIO_IN);
+    queue_init(&events, sizeof(uint), 128);
+}
+
+void encoderHandler(uint gpio, uint32_t event) {
+    encoder.irqHandler();
+}

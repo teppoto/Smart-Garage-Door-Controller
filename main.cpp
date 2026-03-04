@@ -1,15 +1,19 @@
-//
-// Created by olive on 2/25/2026.
-//
 #include "motor.h"
+#include <iostream>
+
+#include "encoder.h"
+#include "functions.h"
+#include "header.h"
+#include "hardware/gpio.h"
+#include "pico/stdio.h"
 
 
 int main() {
-    Motor motor;
-    motor.init();
-    while (true) {
-        motor.stepOpen(); // when the motor itself is at the top and encoder down
-        motor.stepClose();
-        motor.stop();
-    }
+    stdio_init_all();
+    init_hw(); //init motor, encoder, limit switch
+    gpio_set_irq_enabled_with_callback(CLK, GPIO_IRQ_EDGE_FALL, true, &encoderHandler);
+
+    //int steps = motor.calib();
+    //std::cout << steps << std::endl;
+    motor.closeTo(65);
 }

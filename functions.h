@@ -1,0 +1,5 @@
+#ifndef GARAGE_DOOR_FUNCTIONS_H
+#define GARAGE_DOOR_FUNCTIONS_H
+
+void init_hw();
+#endif //GARAGE_DOOR_FUNCTIONS_H

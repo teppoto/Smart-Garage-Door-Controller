@@ -4,7 +4,6 @@
 
 #ifndef GARAGE_DOOR_CONCRETEDOORSTATES_H
 #define GARAGE_DOOR_CONCRETEDOORSTATES_H
-#include "ConcreteDoorStates.h"
 #include "DoorState.h"
 #include "Door.h"
 
@@ -14,6 +13,7 @@ public:
     void enter(Door* door) override;
     void toggle(Door* door) override;
     void exit(Door* door) override;
+    void startCalibration(Door* door) override;
     static DoorState& getInstance();
 
 private:
@@ -26,6 +26,7 @@ public:
     void enter(Door* door) override;
     void toggle(Door* door) override;
     void exit(Door* door) override;
+    void startCalibration(Door* door) override;
     static DoorState& getInstance();
 private:
 
@@ -38,6 +39,7 @@ public:
     void enter(Door* door) override;
     void toggle(Door* door) override;
     void exit(Door* door) override;
+    void startCalibration(Door* door) override;
     static DoorState& getInstance();
 private:
 
@@ -49,6 +51,7 @@ public:
     void enter(Door* door) override;
     void toggle(Door* door) override;
     void exit(Door* door) override;
+    void startCalibration(Door* door) override;
     static DoorState& getInstance();
 private:
 

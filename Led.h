@@ -13,10 +13,12 @@ class Led
 {
 public:
     Led(int led_pin);
-    bool toggle(bool value);
+    void toggle(bool value);
     void blink();
 private:
     GPIOPin led;
+    int lastBlink = 0;
+    bool ledState = false;
 };
 
 

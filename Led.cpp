@@ -10,15 +10,17 @@ led(led_pin, false, false, false)
 }
 
 
-bool Led::toggle(bool value)
+void Led::toggle(bool value)
 {
     led.write(value);
 }
 
 void Led::blink()
 {
-    led.write(true);
-    sleep_ms(250);
-    led.write(false);
-    sleep_ms(250);
+    if (time_us_64() - lastBlink >= 500000)
+    {
+        ledState = !ledState;
+        led.write(ledState);
+        lastBlink = time_us_64();
+    }
 }

@@ -4,9 +4,15 @@
 
 #include "ConcreteDoorStates.h"
 
-
 //Waiting state
-void Waiting::toggle(Door* door)
+void Waiting::enter(Door* door)
+{
+    door->toggleLed1(true);
+    door->toggleLed2(true);
+    door->toggleLed3(true);
+}
+
+void Waiting::startCalibration(Door* door)
 {
     door->setState(Calibration::getInstance());
 }
@@ -17,10 +23,22 @@ DoorState& Waiting::getInstance()
     return singleton;
 }
 
+void Waiting::exit(Door* door)
+{
+    door->toggleLed1(false);
+    door->toggleLed3(false);
+}
+
+void Waiting::toggle(Door* door)
+{
+
+}
 
 //Calibration state
-void Calibration::toggle(Door* door)
+void Calibration::enter(Door* door) //Upon entering Calibration state, door is calibrated
 {
+    door->toggleLed2(true);
+    door->setSteps(door->calibrate());
     door->setState(Operation::getInstance());
 }
 
@@ -30,12 +48,54 @@ DoorState& Calibration::getInstance()
     return singleton;
 }
 
+void Calibration::exit(Door* door)
+{
+    door->toggleLed2(false);
+}
 
-
-//Operation state
-void Operation::toggle(Door* door)
+void Calibration::startCalibration(Door* door)
 {
 
+}
+
+void Calibration::toggle(Door* door)
+{
+
+}
+
+//Operation state
+void Operation::enter(Door* door)
+{
+    door->toggleLed3(true);
+    door->setCalibration(true);
+}
+
+void Operation::toggle(Door* door) //has the functionality to close, open and stop the door
+{
+    if (door->getPosition() == DoorPosition::Closed)
+    {
+        door->setPosition(DoorPosition::Opening);
+    }
+    else if (door->getPosition() == DoorPosition::Open)
+    {
+        door->setPosition(DoorPosition::Closing);
+    }
+    else if (door->getPosition() == DoorPosition::Opening || door->getPosition() == DoorPosition::Closing)
+    {
+        door->setPrevPosition(door->getPosition());
+        door->setPosition(DoorPosition::Stopped);
+    }
+    else if (door->getPosition() == DoorPosition::Stopped)
+    {
+        if (door->getPrevPosition() == DoorPosition::Opening)
+        {
+            door->setPosition(DoorPosition::Closing);
+        }
+        else if (door->getPrevPosition() == DoorPosition::Closing)
+        {
+            door->setPosition(DoorPosition::Opening);
+        }
+    }
 }
 
 DoorState& Operation::getInstance()
@@ -44,8 +104,38 @@ DoorState& Operation::getInstance()
     return singleton;
 }
 
+void Operation::exit(Door* door)
+{
+    door->toggleLed3(false);
+}
+
+void Operation::startCalibration(Door* door)
+{
+
+}
 
 //Error state
+void Error::enter(Door* door)
+{
+    door->setCalibration(false);
+}
+
+void Error::startCalibration(Door* door)
+{
+    door->setState(Calibration::getInstance());
+}
+
+DoorState& Error::getInstance()
+{
+    static Error singleton;
+    return singleton;
+}
+
+void Error::exit(Door* door)
+{
+
+}
+
 void Error::toggle(Door* door)
 {
 

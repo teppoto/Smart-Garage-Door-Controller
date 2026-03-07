@@ -14,9 +14,10 @@ class Button
 {
 public:
     Button(int sw_pin);
-    void toggle_check();
+    bool toggle_check();
 private:
     GPIOPin sw;
+    bool sw_prev_state = false;
 };
 
 

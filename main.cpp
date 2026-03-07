@@ -15,7 +15,8 @@
 #include "pico/stdio.h"
 
 
-int main() {
+int main()
+{
     //Motor motor;
     //motor.init();
     Pair pair(SW0, SW2);
@@ -23,7 +24,8 @@ int main() {
     Button sw1(SW1);
     stdio_init_all();
 
-    while (true) {
+    while (true)
+    {
         if (pair.check())
         {
             door.startCalibration();
@@ -32,14 +34,30 @@ int main() {
         {
             door.toggle();
         }
-            if (door.getPosition() == DoorPosition::Closing)
+        if (door.getPosition() == DoorPosition::Closing)
+        {
+            if (gpio_get(LOWER_LIMIT_SW) == 1)
             {
                 door.stepClose();
             }
-            else if (door.getPosition() == DoorPosition::Opening)
+            else
+            {
+                door.setPosition(DoorPosition::Closed);
+                door.setPrevPosition(DoorPosition::Closing);
+            }
+        }
+        else if (door.getPosition() == DoorPosition::Opening)
+        {
+            if (gpio_get(UPPER_LIMIT_SW) == 1)
             {
                 door.stepOpen();
             }
+            else
+            {
+                door.setPosition(DoorPosition::Open);
+                door.setPrevPosition(DoorPosition::Opening);
+            }
+        }
     }
     /*stdio_init_all();
     init_hw(); //init motor, encoder, limit switch

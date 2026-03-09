@@ -8,7 +8,6 @@
 void Waiting::enter(Door* door)
 {
     door->toggleLed1(true);
-    door->toggleLed2(true);
     door->toggleLed3(true);
 }
 
@@ -37,7 +36,7 @@ void Waiting::toggle(Door* door)
 //Calibration state
 void Calibration::enter(Door* door) //Upon entering Calibration state, door is calibrated
 {
-    door->toggleLed2(true);
+    door->toggleLed3(true);
     door->setSteps(door->calibrate());
     door->setState(Operation::getInstance());
 }
@@ -50,7 +49,7 @@ DoorState& Calibration::getInstance()
 
 void Calibration::exit(Door* door)
 {
-    door->toggleLed2(false);
+    door->toggleLed3(false);
 }
 
 void Calibration::startCalibration(Door* door)
@@ -66,7 +65,7 @@ void Calibration::toggle(Door* door)
 //Operation state
 void Operation::enter(Door* door)
 {
-    door->toggleLed3(true);
+    door->toggleLed2(true);
     door->setCalibration(true);
 }
 
@@ -74,10 +73,12 @@ void Operation::toggle(Door* door) //has the functionality to close, open and st
 {
     if (door->getPosition() == DoorPosition::Closed)
     {
+        //door->setLastStepTime(time_us_64());
         door->setPosition(DoorPosition::Opening);
     }
     else if (door->getPosition() == DoorPosition::Open)
     {
+        //door->setLastStepTime(time_us_64());
         door->setPosition(DoorPosition::Closing);
     }
     else if (door->getPosition() == DoorPosition::Opening || door->getPosition() == DoorPosition::Closing)
@@ -106,7 +107,7 @@ DoorState& Operation::getInstance()
 
 void Operation::exit(Door* door)
 {
-    door->toggleLed3(false);
+    door->toggleLed2(false);
 }
 
 void Operation::startCalibration(Door* door)
@@ -118,6 +119,9 @@ void Operation::startCalibration(Door* door)
 void Error::enter(Door* door)
 {
     door->setCalibration(false);
+    door->setError(true);
+    door->stopDoor();
+    door->setPosition(DoorPosition::Stopped);
 }
 
 void Error::startCalibration(Door* door)
@@ -133,7 +137,9 @@ DoorState& Error::getInstance()
 
 void Error::exit(Door* door)
 {
-
+    door->setError(false);
+    door->toggleLed3(false);
+    door->toggleLed1(false);
 }
 
 void Error::toggle(Door* door)

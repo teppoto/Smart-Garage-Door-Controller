@@ -37,7 +37,7 @@ void Motor::stepOpen() {
     turn();
 }
 
-void Motor::closeTo(int encoderSteps) {
+/*void Motor::closeTo(int encoderSteps) {
     encoder.getCount();
     int traveled = 0;
     while (traveled < encoderSteps) {
@@ -55,7 +55,7 @@ void Motor::openTo(int encoderSteps) {
         traveled += encoder.getCount();
     }
     stop();
-}
+}*/
 
 
 

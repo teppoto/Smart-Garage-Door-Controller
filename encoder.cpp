@@ -23,6 +23,7 @@ void Encoder::init() {
     gpio_set_dir(CLK, GPIO_IN);
     gpio_set_dir(SB, GPIO_IN);
     queue_init(&events, sizeof(uint), 128);
+    gpio_set_irq_enabled_with_callback(CLK, GPIO_IRQ_EDGE_FALL, true, &encoderHandler);
 }
 
 void encoderHandler(uint gpio, uint32_t event) {

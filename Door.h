@@ -39,6 +39,8 @@ public:
     int getSteps() const {return steps; } //jos tarvii johonkin steps
     void setSteps(const int newSteps) {steps = newSteps; } //jos pitää asettaa steps
     void setCalibration(bool success) {isCalibrated = success; }
+    void setError(bool error) {isError = error; }
+    bool getError() {return isError; }
 
     DoorPosition getPosition() const {return position; }
     DoorPosition getPrevPosition() const {return previousPosition; }
@@ -49,21 +51,32 @@ public:
     void toggleLed2(bool value) {led2.toggle(value); }
     void toggleLed3(bool value) {led3.toggle(value); }
     void blinkLed3() {led3.blink(); }
+    void blinkLed1() {led1.blink(); }
+
+    void setLastStepTime(int newTime) {lastStepTime = newTime; }
+    int getLastStepTime() {return lastStepTime; }
+    /*int getEncoderCount() {return encoder.getCount(); }
+    int getLastEncoderCount() {return lastEncoderCount; }
+    void setLastEncoderCount(int count) {lastEncoderCount = count; }
+    int getTotalEncoderCount() {return totalEncoderCount; }
+    void setTotalEncoderCount(int totalcount, int count) {totalEncoderCount = totalcount+count; }
+    void resetTotalEncoderCount() {totalEncoderCount = 0; }*/
 
 private:
     DoorState* currentState;
-    Led led1;//lediä pitää ehkä muokata niin että antaa metodille pin ja bool
+    Led led1;
     Led led2;
     Led led3;
     Motor motor;
-    Encoder encoder;
-    DoorPosition position; //pitää lisätä getDoorPosition tyylinen funktio ja enum jne.
+    //Encoder encoder;
+    DoorPosition position;
     DoorPosition previousPosition;
     int steps;
     bool isCalibrated = false;
-
-    //myös joku calibration state muuttuja tai askelten tallennus
-
+    bool isError = false;
+    //int lastEncoderCount = 0;
+    //int totalEncoderCount = 0;
+    uint64_t lastStepTime = 0; jos tarvitsee aikaa tietää closing/opening vaiheissa
 };
 
 

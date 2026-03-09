@@ -26,6 +26,7 @@ add_executable(${PROJECT_NAME}
         main.cpp
         motor.cpp
         header.h
+        EEPROM/EEPROM.cpp
         GPIOPin.h
         GPIOPin.cpp
         Button.cpp
@@ -49,6 +50,7 @@ pico_add_extra_outputs(${PROJECT_NAME})
 target_link_libraries(${PROJECT_NAME}
         pico_stdlib
         hardware_gpio
+        hardware_i2c
 )
 
 # Disable usb output, enable uart output

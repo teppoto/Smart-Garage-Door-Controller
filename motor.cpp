@@ -3,7 +3,6 @@
 #include "encoder.h"
 #include "header.h"
 
-Motor motor;
 
 Motor::Motor() = default;
 void Motor::turn() const {
@@ -95,6 +94,24 @@ int Motor::calib() {
     return steps;
 }
 
+
+void Motor::openOnce(int maxSteps) {
+    if (currentSteps >= maxSteps || gpio_get(UPPER_LIMIT_SW) == 0) {
+        stop();
+        return;
+    }
+    stepOpen();
+    currentSteps += encoder.getCount();
+}
+
+void Motor::closeOnce(int maxSteps) {
+    if (currentSteps <= 0 || gpio_get(LOWER_LIMIT_SW) == 0) {
+        stop();
+        return;
+    }
+    stepClose();
+    currentSteps -= encoder.getCount();
+}
 
 
 

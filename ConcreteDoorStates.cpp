@@ -37,7 +37,10 @@ void Waiting::toggle(Door* door)
 void Calibration::enter(Door* door) //Upon entering Calibration state, door is calibrated
 {
     door->toggleLed3(true);
-    door->setSteps(door->calibrate());
+    int result = door->calibrate();
+    std::cout << "calib res: " << result << std::endl;
+    door->setSteps(result);
+    //door->resetSteps();
     door->setState(Operation::getInstance());
 }
 
@@ -74,11 +77,13 @@ void Operation::toggle(Door* door) //has the functionality to close, open and st
     if (door->getPosition() == DoorPosition::Closed)
     {
         //door->setLastStepTime(time_us_64());
+        encoder.resetTime();
         door->setPosition(DoorPosition::Opening);
     }
     else if (door->getPosition() == DoorPosition::Open)
     {
         //door->setLastStepTime(time_us_64());
+        encoder.resetTime();
         door->setPosition(DoorPosition::Closing);
     }
     else if (door->getPosition() == DoorPosition::Opening || door->getPosition() == DoorPosition::Closing)
@@ -88,6 +93,7 @@ void Operation::toggle(Door* door) //has the functionality to close, open and st
     }
     else if (door->getPosition() == DoorPosition::Stopped)
     {
+        encoder.resetTime();
         if (door->getPrevPosition() == DoorPosition::Opening)
         {
             door->setPosition(DoorPosition::Closing);

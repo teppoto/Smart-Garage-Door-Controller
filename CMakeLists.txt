@@ -38,6 +38,8 @@ add_executable(${PROJECT_NAME}
         functions.h
         encoder.cpp
         encoder.h
+        Door.cpp
+        ConcreteDoorStates.cpp
 )
 
 # Create map/bin/hex/uf2 files

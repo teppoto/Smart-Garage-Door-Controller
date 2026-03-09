@@ -1,8 +1,11 @@
 #include "encoder.h"
+
+#include <iostream>
+
 #include "header.h"
 
-Encoder encoder;
 
+Encoder encoder;
 int Encoder::getCount() {
     int value_queue;int rotary_count = 0;
     while (queue_try_remove(&events, &value_queue)) {
@@ -13,6 +16,7 @@ int Encoder::getCount() {
 
 void Encoder::irqHandler() {
     uint data = gpio_get(SB);
+    last_pulse = make_timeout_time_ms(2000);
     queue_try_add(&events, &data);
 }
 

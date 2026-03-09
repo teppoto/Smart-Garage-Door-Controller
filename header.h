@@ -14,6 +14,7 @@
 // ENCODER
 #define CLK 27
 #define SB 28
+#define TIME_OUT 2000000 // 2s in us
 
 //LIMIT SWITCH
 #define UPPER_LIMIT_SW 14

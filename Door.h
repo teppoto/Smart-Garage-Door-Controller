@@ -76,7 +76,7 @@ private:
     bool isError = false;
     //int lastEncoderCount = 0;
     //int totalEncoderCount = 0;
-    uint64_t lastStepTime = 0; jos tarvitsee aikaa tietää closing/opening vaiheissa
+    uint64_t lastStepTime = 0; //jos tarvitsee aikaa tietää closing/opening vaiheissa
 };
 
 

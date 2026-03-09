@@ -14,6 +14,7 @@ private:
         {0, 0, 0, 1},
         {1, 0, 0, 1}
     };
+    int currentSteps = 0;
 
 public:
     Motor();
@@ -27,7 +28,9 @@ public:
     int calib();
     void openTo(int encoderSteps);
     void closeTo(int encoderSteps);
+    void resetSteps() {currentSteps = 0;}
+    void openOnce(int maxSteps);
+    void closeOnce(int maxSteps);
 };
-extern Motor motor;
 
 #endif //CPP_PROJECT_MOTOR_H

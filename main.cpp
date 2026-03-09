@@ -12,18 +12,19 @@
 #include "encoder.h"
 #include "functions.h"
 #include "header.h"
+
 #include "hardware/gpio.h"
 #include "pico/stdio.h"
 
 
 int main() {
+    stdio_init_all();
     //Motor motor;
     //motor.init();
     encoder.init();
     Pair pair(SW0, SW2);
-    Door door;
     Button sw1(SW1);
-    stdio_init_all();
+    Door door;
     int steps = 0;
     int last_steps = 0;
 

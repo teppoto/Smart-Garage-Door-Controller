@@ -8,6 +8,7 @@
 #include "encoder.h"
 #include "Led.h"
 #include "motor.h"
+#include "EEPROM/EEPROM.h"
 
 enum class DoorPosition
 {
@@ -20,7 +21,7 @@ enum class DoorPosition
 
 class DoorState;
 
-class Door
+class Door: public EEPROM
 {
 public:
     Door();
@@ -44,8 +45,17 @@ public:
 
     DoorPosition getPosition() const {return position; }
     DoorPosition getPrevPosition() const {return previousPosition; }
-    void setPosition(const DoorPosition newPosition) {position = newPosition; }
-    void setPrevPosition(const DoorPosition newPrevPosition) {previousPosition = newPrevPosition; }
+    void setPosition(const DoorPosition newPosition) {
+        uint8_t status_value = static_cast<int>(newPosition);
+        std::cout << "W data: " << status_value << std::endl;
+        i2c_write(0x02, &status_value);
+        position = newPosition;
+    }
+    void setPrevPosition(const DoorPosition newPrevPosition) {
+        auto status_value = static_cast<uint8_t>(newPrevPosition);
+        i2c_write(0x03, &status_value);
+        previousPosition = newPrevPosition;
+    }
 
     void toggleLed1(bool value) {led1.toggle(value); }
     void toggleLed2(bool value) {led2.toggle(value); }

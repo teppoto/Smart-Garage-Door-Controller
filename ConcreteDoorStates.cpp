@@ -36,8 +36,13 @@ void Waiting::toggle(Door* door)
 //Calibration state
 void Calibration::enter(Door* door) //Upon entering Calibration state, door is calibrated
 {
+    uint8_t state_value = 1;
+
     door->toggleLed3(true);
+    door->i2c_write(0x00, &state_value);
     int result = door->calibrate();
+    state_value = 0;
+    door->i2c_write(0x00, &state_value);
     std::cout << "calib res: " << result << std::endl;
     door->setSteps(result);
     //door->resetSteps();
@@ -52,6 +57,8 @@ DoorState& Calibration::getInstance()
 
 void Calibration::exit(Door* door)
 {
+    uint8_t state_value = 1;
+    door->i2c_write(0x01, &state_value);
     door->toggleLed3(false);
 }
 

@@ -57,8 +57,8 @@ DoorState& Calibration::getInstance()
 
 void Calibration::exit(Door* door)
 {
-    uint8_t state_value = 1;
-    door->i2c_write(0x01, &state_value);
+    uint8_t state_value = 0;
+    door->i2c_write(0x00, &state_value);
     door->toggleLed3(false);
 }
 
@@ -133,6 +133,8 @@ void Error::enter(Door* door)
 {
     door->setCalibration(false);
     door->setError(true);
+    uint8_t state_value = 1;
+    door->i2c_write(0x00, &state_value);
     door->stopDoor();
     door->setPosition(DoorPosition::Stopped);
 }

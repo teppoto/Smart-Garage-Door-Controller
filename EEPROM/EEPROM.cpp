@@ -3,7 +3,6 @@
 #include <cstring>
 #include <pico/types.h>
 #include <hardware/i2c.h>
-
 #include "hardware/gpio.h"
 
 EEPROM::EEPROM(uint port_nr, uint8_t default_address, uint sda_pin, uint scl_pin, uint speed) : DEFAULT_ADDRESS(default_address) {

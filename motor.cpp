@@ -36,28 +36,6 @@ void Motor::stepOpen() {
     turn();
 }
 
-/*void Motor::closeTo(int encoderSteps) {
-    encoder.getCount();
-    int traveled = 0;
-    while (traveled < encoderSteps) {
-        stepClose();
-        traveled += encoder.getCount();
-    }
-    stop();
-}
-
-void Motor::openTo(int encoderSteps) {
-    encoder.getCount();
-    int traveled = 0;
-    while (traveled < encoderSteps) {
-        stepOpen();
-        traveled += encoder.getCount();
-    }
-    stop();
-}*/
-
-
-
 void Motor::stop() {
     gpio_put(IN1, false);
     gpio_put(IN2, false);

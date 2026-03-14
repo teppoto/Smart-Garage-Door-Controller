@@ -4,11 +4,10 @@
 
 #ifndef LAB5_GPIOPIN_H
 #define LAB5_GPIOPIN_H
+
 #include <cstdint>
-#include <iostream>
-#include "hardware/gpio.h"
 #include <pico/time.h>
-#include "pico/stdlib.h"
+
 #define SW2 7
 #define SW1 8
 #define SW0 9

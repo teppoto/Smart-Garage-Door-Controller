@@ -5,7 +5,7 @@
 #include "ConcreteDoorStates.h"
 #include "header.h"
 
-Door::Door() : EEPROM(0, 0x50, 16, 17, 100000), led1(LED1), led2(LED2), led3(LED3) {
+Door::Door() : EEPROM(PORT_NR, DEFAULT_ADDRESS, SDA_PIN, SCL_PIN, SPEED), led1(LED1), led2(LED2), led3(LED3) {
     motor.init();
     encoder.init();
     gpio_init(UPPER_LIMIT_SW);
@@ -14,31 +14,21 @@ Door::Door() : EEPROM(0, 0x50, 16, 17, 100000), led1(LED1), led2(LED2), led3(LED
     gpio_pull_up(LOWER_LIMIT_SW);
 
     uint8_t value = 0;
-    std::cout << "Started!!\n";
+    i2c_read(IS_CALIB, &value);
 
-    i2c_read(0x00, &value);
     if (value == 1) {
         position = DoorPosition::Closed;
         previousPosition = DoorPosition::Closed;
-        currentState = &Calibration::getInstance();
+        currentState = &Waiting::getInstance();
         currentState->enter(this);
     }
     else {
-        i2c_read(0x01, &value);
-        if (value == 1) {
-            i2c_read(0x02, &value);
+            i2c_read(POSITION, &value);
             position = static_cast<DoorPosition>(value);
-            i2c_read(0x03, &value);
+            i2c_read(PREVIOUS_POSITION, &value);
             previousPosition = static_cast<DoorPosition>(value);
             currentState = &Operation::getInstance();
             currentState->enter(this);
-        }
-        else {
-            position = DoorPosition::Closed;
-            previousPosition = DoorPosition::Closed;
-            currentState = &Waiting::getInstance();
-            currentState->enter(this);
-        }
     }
 
 }

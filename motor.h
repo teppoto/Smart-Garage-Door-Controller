@@ -26,8 +26,6 @@ public:
     void stop();
     void turn() const;
     int calib();
-    void openTo(int encoderSteps);
-    void closeTo(int encoderSteps);
     void resetSteps() {currentSteps = 0;}
     void openOnce(int maxSteps);
     void closeOnce(int maxSteps);

@@ -47,7 +47,6 @@ public:
     DoorPosition getPrevPosition() const {return previousPosition; }
     void setPosition(const DoorPosition newPosition) {
         uint8_t status_value = static_cast<int>(newPosition);
-        std::cout << "W data: " << status_value << std::endl;
         i2c_write(0x02, &status_value);
         position = newPosition;
     }

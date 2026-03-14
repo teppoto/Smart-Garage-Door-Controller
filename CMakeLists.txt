@@ -43,8 +43,6 @@ add_executable(${PROJECT_NAME}
         Led.h
         Pair.cpp
         Pair.h
-        functions.cpp
-        functions.h
         encoder.cpp
         encoder.h
         MQTT/Countdown.cpp
@@ -55,6 +53,8 @@ add_executable(${PROJECT_NAME}
         ${MQTT_SOURCES}
         Door.cpp
         ConcreteDoorStates.cpp
+        MQTT/MQ.cpp
+        MQTT/MQ.h
 )
 
 # Create map/bin/hex/uf2 files

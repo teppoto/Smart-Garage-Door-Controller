@@ -20,5 +20,18 @@
 #define UPPER_LIMIT_SW 14
 #define LOWER_LIMIT_SW 15
 
+//EEPROM MEM addresses
+#define IS_CALIB 0x00
+#define POSITION 0x02
+#define PREVIOUS_POSITION 0x03
+
+//EEPROM
+#define PORT_NR 0
+#define DEFAULT_ADDRESS 0x50
+#define SDA_PIN 16
+#define SCL_PIN 17
+#define SPEED 100000
+
+
 #endif //GARAGE_DOOR_HEADER_H
 

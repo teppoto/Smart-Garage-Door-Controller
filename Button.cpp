@@ -17,6 +17,7 @@ bool Button::toggle_check()
     sw_prev_state = sw_state;
     if (sw_state && !old_prev_state)
     {
+        sleep_ms(10);
         return true;
     }
     else
